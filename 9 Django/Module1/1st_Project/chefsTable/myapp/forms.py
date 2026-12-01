@@ -1,4 +1,4 @@
 from django import forms
 
 class DemoForm(forms.Form):
-    name = forms.CharField(max_length=4)
+    name = forms.CharField(max_length=20)
