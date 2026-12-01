@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from .forms import DemoForm
+from .forms import InputForm
 # Create your views here.
 from django.http import HttpResponse
 
@@ -13,11 +13,6 @@ def menu(request):
 def book(request):
     return HttpResponse("Make a booking")
 def show_form(request):
-    if request.method == 'POST':
-        form = DemoForm(request.POST)
-        if form.is_valid():
-            user_name = form.cleaned_data['name']
-            return HttpResponse(f"Thank you {user_name}. Your form is submitted")
-    else:
-        form = DemoForm()
-        return render(request, 'form.html', {'form': form})
+    form = InputForm()
+    context = {'form': form}
+    return render(request, "form.html", context)
