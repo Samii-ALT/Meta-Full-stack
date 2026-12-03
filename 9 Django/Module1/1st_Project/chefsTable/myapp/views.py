@@ -3,11 +3,12 @@ from .forms import InputForm
 # Create your views here.
 from django.http import HttpResponse
 
+context = {"about" : "This is about section of little lemon website which is dynamically created"}
 
 def home(request):
     return HttpResponse("Welcome to Little Lemon!")
 def about(request):
-    return HttpResponse("About us")
+    return render(request, 'about.html', context)
 def menu(request):
     return HttpResponse("Menu for little lemon")
 def book(request):
